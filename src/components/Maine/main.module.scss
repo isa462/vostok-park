@@ -1,0 +1,53 @@
+.sectionOpport {
+  margin-top: -50px;
+  font-family: var(--font-dudka);
+  width: 100%;
+  height: 802px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .oppo1 {
+    position: absolute;
+    inset: 0;
+    background-image: url('/images/originalphoto.png');
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px);
+    transform: scale(1.1);
+    z-index: 1;
+  }
+
+  .videoBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // 🔥 растягивает видео на весь блок
+    z-index: 2;
+  }
+
+  .Opport {
+    position: relative;
+    z-index: 3; // поверх видео
+    text-align: center;
+
+    .pink {
+      color: #e950a0;
+      font-weight: 700;
+      font-size: 48px;
+    }
+
+    .span1 {
+      font-weight: 700;
+      font-size: 48px;
+    }
+
+    .composition11 {
+      max-width: 1330px;
+      max-height: 662px;
+    }
+  }
+}

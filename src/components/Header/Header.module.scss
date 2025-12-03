@@ -1,0 +1,312 @@
+/* === Основные стили === */
+.header {
+  width: 100%;
+  background: #1e1e1e;
+  border-bottom: 1px solid #eee;
+  border-radius: 15px;
+  position: relative;
+  z-index: 300;
+}
+
+.container {
+  max-width: 1390px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* === ЛОГОТИП === */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .logo1 {
+    width: 95px;
+    height: 46px;
+  }
+
+  .logo2 {
+    width: 129px;
+    height: 44px;
+  }
+}
+
+/* === НАВИГАЦИЯ === */
+.nav {
+  display: flex;
+  gap: 55px;
+  align-items: center;
+  a {
+    color: #f3f0e7;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 18px;
+    transition: 0.2s;
+    &:hover {
+      color: #ff9800;
+    }
+  }
+
+  /* 🔥 Эти стили активируются, когда бургер открыт */
+  &.navOpen {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70%;
+    background: #ffff;
+    flex-direction: column;
+    justify-content: center; /* выравниваем по вертикали */
+    align-items: center; 
+    gap: 50px;
+    z-index: 200;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2);
+    transition: right 0.4s ease, opacity 0.4s ease;
+    animation: slideIn 0.4s ease forwards;
+    font-weight: 400;
+    size: 18px;
+    a {
+      font-size: 18px;
+      color: #1e1e1e;
+    }
+
+    .closeBtn {
+      display: block;
+    }
+  }
+
+  .closeBtn {
+    display: none;
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* === КОНТАКТЫ === */
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  .phone {
+    color: #F3F0E7;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .telImg {
+      transition: filter 0.3s ease;
+    }
+
+    &:hover .telImg {
+      filter: brightness(0) saturate(100%) invert(73%) sepia(81%) saturate(748%) hue-rotate(2deg) brightness(103%) contrast(102%);
+    }
+  }
+}
+
+/* === ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА === */
+.langSwitch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 54px;
+  height: 30px;
+}
+
+.langButton {
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 400;
+  color: #F3F0E7;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #737373;
+  }
+}
+
+.active {
+  color: #F3F0E7;
+}
+
+.underline {
+  position: absolute;
+  bottom: -2px;
+  height: 2px;
+  width: 25px;
+  background-color: #ffc806;
+  border-radius: 1px;
+  transition: transform 0.3s ease;
+  margin-left: 5px;
+}
+
+/* === БУРГЕР === */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+  z-index: 300;
+
+  span {
+    display: block;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: all 0.4s ease;
+    transform-origin: center; /* центр вращения */
+  }
+  &.open span {
+    background: #000; /* ← вот это добавь! перекрасит палочки в чёрный */
+  }
+  &.open span:nth-child(1) {
+    transform: rotate(40deg) translate(5px, 5px);
+  }
+  &.open span:nth-child(2) {
+    opacity: 0;
+  }
+  &.open span:nth-child(3) {
+    transform: rotate(-40deg) translate(5px, -5px);
+  }
+}
+
+/* === ЗАТЕМНЕНИЕ ФОНА === */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.4s ease;
+  z-index: 100;
+  pointer-events: none;
+
+  &.active {
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: auto;
+  }
+}
+
+/* === АНИМАЦИЯ === */
+@keyframes slideIn {
+  from {
+    right: -100%;
+    opacity: 0;
+  }
+  to {
+    right: 0;
+    opacity: 1;
+  }
+}
+.nav .contact,
+.nav .langSwitch {
+  display: none;
+}
+@media (max-width: 804px) {
+  .burger {
+    display: flex;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .navOpen {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+    /* В меню только навигация */
+    .menuContact,
+    .menuLang {
+      display: none;
+    }
+
+  }
+
+  /* В шапке показываем */
+  .headerContact,
+  .headerLang {
+    display: flex;
+  }
+}
+
+/* === АДАПТИВ ДО 300px === */
+@media (max-width: 300px) {
+  .container {
+    padding: 8px 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* В шапке скрываем */
+  .headerContact,
+  .headerLang {
+    display: none;
+  }
+
+  /* В меню показываем всё */
+  .navOpen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    a {
+      font-size: 16px;
+      color: #1e1e1e;
+    }
+
+    .menuContact,
+    .menuLang {
+      display: flex;
+      align-items: center;
+    }
+    &.navOpen{
+      gap: 30px;
+    }
+  }
+
+  /* Уменьшаем логотипы */
+  .logo1 {
+    width: 70px;
+    height: auto;
+  }
+  .logo2 {
+    width: 90px;
+    height: auto;
+  }
+
+  /* Бургер меньше */
+  .burger {
+    width: 22px;
+    height: 18px;
+
+    span {
+      height: 2.5px;
+    }
+  }
+}
+
